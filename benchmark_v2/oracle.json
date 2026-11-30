@@ -1,0 +1,28 @@
+{
+  "prefix": {
+    "expression": "label.removeprefix('draft-')",
+    "examples": [
+      ["", ""], ["draft-", ""], ["draft-report", "report"],
+      ["draft-draft-report", "draft-report"], ["draft--", "-"], ["draft", "draft"],
+      ["Draft-report", "Draft-report"], [" draft-report", " draft-report"],
+      ["report-draft-", "report-draft-"], ["draft—report", "draft—report"],
+      ["draft- α\n", " α\n"], ["draft-0", "0"]
+    ]
+  },
+  "section": {
+    "expression": "label.partition('/')[0]",
+    "examples": [
+      ["", ""], ["/", ""], ["a", "a"], ["/start", ""], ["end/", "end"],
+      ["a/b/c", "a"], ["top//leaf", "top"], ["//", ""], ["x ／ y", "x ／ y"],
+      ["a\\b", "a\\b"], [" line\n /suffix", " line\n "], ["0/1", "0"]
+    ]
+  },
+  "spaces": {
+    "expression": "label.replace('_', ' ')",
+    "examples": [
+      ["", ""], ["_", " "], ["__", "  "], ["a_b", "a b"], ["_edge_", " edge "],
+      ["a__b_c", "a  b c"], ["  a _ b  ", "  a   b  "], ["a＿b", "a＿b"],
+      ["a-b", "a-b"], ["\t_\n", "\t \n"], ["β_7_δ", "β 7 δ"], ["0", "0"]
+    ]
+  }
+}

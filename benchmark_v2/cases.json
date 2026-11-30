@@ -1,0 +1,5 @@
+{
+  "prefix": {"issue": "A display label may have a leading draft- marker. Remove one leading marker if present and preserve everything else.", "source": "def normalize_label(label):\n    return label.replace('draft-', '')\n"},
+  "section": {"issue": "Return the portion of a display label before its first slash. If it contains no slash, keep the whole label.", "source": "def normalize_label(label):\n    return label.split('/')[-1]\n"},
+  "spaces": {"issue": "Replace each underscore in a display label with one literal space, preserving every other character.", "source": "def normalize_label(label):\n    return label.replace('_', '')\n"}
+}

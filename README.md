@@ -42,6 +42,12 @@ inspection logs for the separate evaluation were not retained.
 
 The frozen contract is in [CONTRACT.md](CONTRACT.md); caps and grammar are in [docs/POLICY.md](docs/POLICY.md).
 
+## Blind fixture comparison
+
+On three new synthetic string-repair issues, the pinned local Qwen model produced **one policy-valid proposal in three attempts**. Its complete function AST matched the independent, tested reference for the underscore-to-space repair. The other two attempts failed response validation. No candidate was executed. The three cases and 36 trusted input/output examples were frozen before the run. A separate Codex reviewer wrote the examples and reference expressions, which the model did not receive.
+
+Run `python -m pytest tests/test_blind_repair.py` to check the trusted examples, saved diff and static result. With the pinned local Ollama model available, `python -m benchmark_v2.run --out new-run.json` collects one fresh proposal per issue. The base identifier in this fixture experiment identifies the frozen case bundle, which supplies the bytes for one logical file per case. Live-model output may differ on a new run. The [protocol](benchmark_v2/protocol.md) and [recorded proposals](benchmark_v2/observed.json) give the exact prompts, hashes, settings and dispositions.
+
 ## Before you use it
 
 **Supported environment: Linux only.** The verified environment is Linux with Python 3.12 and git at `/usr/bin/git`

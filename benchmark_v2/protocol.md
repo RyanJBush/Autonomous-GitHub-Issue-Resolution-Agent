@@ -1,0 +1,5 @@
+# Blind repair protocol v2
+
+Three author-designed synthetic string issues, one local model proposal per fixture, no retries or prompt edits. Use qwen3:4b at the digest recorded by the original demo, temperature zero, seed 17. The model gets only an issue, one buggy source file, its path and a base revision. A separate Codex reviewer authored the oracle and twelve examples per issue before the first run. No reference or example enters a model prompt.
+
+Count valid responses only after strict response parsing, exact-scope patch application and static pre-screening. Report correctness separately. Exact equality of the complete candidate AST and the trusted reference AST establishes equivalence for that case without executing generated code. A different AST is unverified by that check, even if it could be equivalent. Correctness from executed candidate tests requires separate human approval for the exact hashes. The baseline returns shown in cases.json are trusted, synthetic inputs. All canonical source bytes use UTF-8 and LF.
